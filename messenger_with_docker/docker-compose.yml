@@ -1,0 +1,14 @@
+
+version: '3.8'
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/usr/src/app/data
+    environment:
+      - PORT=3000
+      - JWT_SECRET=change_this_secret
+      - DATABASE_FILE=/usr/src/app/data/chat.db
+    restart: unless-stopped

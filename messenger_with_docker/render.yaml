@@ -1,0 +1,15 @@
+
+# Render.yaml for deploying the app as a Web Service on Render (uses Dockerfile)
+services:
+  - type: web
+    name: simple-web-messenger
+    env: docker
+    dockerfilePath: Dockerfile
+    plan: starter
+    buildCommand: ""
+    startCommand: "node server.js"
+    envVars:
+      - key: JWT_SECRET
+        value: "<set-in-render>"
+      - key: DATABASE_FILE
+        value: "./data/chat.db"
